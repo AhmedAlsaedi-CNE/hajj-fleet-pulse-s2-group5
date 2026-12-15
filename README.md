@@ -14,7 +14,7 @@ After downloading the project files, place each file in its exact path before ru
 
 ### 2. Start Services & Install Dependencies
 
-1. Start the project containers (`hajj-fleet-pulse-db-1` and `hajj-fleet-pulse-sim-1`) from the repository root:
+2.1: Start the project containers (`hajj-fleet-pulse-db-1` and `hajj-fleet-pulse-sim-1`) from the repository root:
    
 at `PowerShell`
 ```PowerShell
@@ -22,7 +22,7 @@ docker compose up -d
 ```
 * Check: Both containers show an Up status.
 
-2.Install the Python dependencies for ingestion and reference loading:
+2.2: Install the Python dependencies for ingestion and reference loading:
 
 at `PowerShell`
 ```PowerShell
@@ -30,7 +30,7 @@ pip install -r ingest\requirements.txt
 ```
 * Check: Installation completes without errors.
 
-  ### 3. Run each DDL script in order against the `transit` database:
+3.3: Run each DDL script in order against the `transit` database:
 
 ```powershell
 Get-Content sql\ddl\01_raw_and_ref.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
