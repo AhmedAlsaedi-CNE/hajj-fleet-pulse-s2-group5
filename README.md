@@ -1,7 +1,7 @@
 # Hajj-fleet-pulse
 CEN2901 Data Engineering Project - Section 2, Group 5
 
-## 1. Download & Place Files in Exact Paths 
+## 1. Download & Extract Project Files
 
 ### make sure the following tools/files are ready on your machine:
 
@@ -9,8 +9,8 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 2. Python 3 (with pip)
 3. Git
 4. **Project archive** ([hajj-fleet-pulse-s2-group5.zip](https://github.com/user-attachments/files/36397756/hajj-fleet-pulse-s2-group5.zip)) downloaded and extracted
-* **Make sure to Extract `hajj-fleet-pulse-s2-group5.zip` to get the project folder. All project files are **`already placed in their required paths`** you do not need to move them manually**
-
+* **Make sure to extract `hajj-fleet-pulse-s2-group5.zip` to get the project folder. All project files are **`already placed in their required paths`** you do not need to move them manually**
+- If you only want to view or inspect a single file directly without extracting the archive, you can browse it in the `main` branch of the `hajj-fleet-pulse-s2-group5` repository.
 
 ## 2. Start Services & Install Dependencies
 Before running the commands below, open **PowerShell** inside the `hajj-fleet-pulse` project folder:
