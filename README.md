@@ -3,17 +3,13 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 
 ## 1. Download & Place Files in Exact Paths 
 
-### Before running any commands, make sure the following tools are installed and running on your machine:
+### Before running any commands, make sure the following tools/files are installed and running on your machine:
 
 1. Docker Desktop (installed and running in the background so docker and docker compose are available)
 2. Python 3 (with pip)
 3. Git
+4. Download and extract ([hajj-fleet-pulse-student-basic-1.0.0 (1).zip](https://github.com/user-attachments/files/36396796/hajj-fleet-pulse-student-basic-1.0.0.1.zip)) to get the hajj-fleet-pulse/ base folder.
 
-
-### Getting the Project
-* **Download and extract ([hajj-fleet-pulse-student-basic-1.0.0 (1).zip](https://github.com/user-attachments/files/36396796/hajj-fleet-pulse-student-basic-1.0.0.1.zip)) to get the hajj-fleet-pulse/ base folder.**
-  
-### All project files are already organized in the `main` branch of the `hajj-fleet-pulse-s2-group5` repository (`hajj-fleet-pulse` project layout):
 
 * **DDL files (`01...`, `02...`, `03...`):** place inside `hajj-fleet-pulse/sql/ddl/`
 * **Data quality & transformation pipeline (`dq_pipeline.sql` and any follow-up transform SQL files):** place inside `hajj-fleet-pulse/sql/transform/`
