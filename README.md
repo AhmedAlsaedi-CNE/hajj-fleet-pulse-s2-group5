@@ -93,7 +93,7 @@ Get-Content sql\transform\dq_pipeline.sql -Raw | docker exec -i hajj-fleet-pulse
 
   at `PowerShell`
   ```
-  SELECT count(*) AS silver_cnt FROM silver.position; SELECT count(*) AS rejected_cnt FROM dq.rejected_position;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+  "SELECT count(*) AS silver_cnt FROM silver.position; SELECT count(*) AS rejected_cnt FROM dq.rejected_position;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
   ```
 * Check: Valid rows are loaded into silver.position and invalid rows are recorded in dq.rejected_position.
 
