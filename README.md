@@ -75,7 +75,8 @@ at `PowerShell`
 python ingest\ingester.py
 ```
 * **Note** : ingester.py runs in a continuous loop, periodically logging simulator status (such as running=True, finished=False during active streaming, or running=False, finished=True if a previous run has already completed) and inserting incoming batches instead of exiting automatically.
-<img width="1111" height="762" alt="image" src="https://github.com/user-attachments/assets/fb5791e4-2708-476f-aea3-7b7b7c70d514" />
+<img width="1125" height="762" alt="image" src="https://github.com/user-attachments/assets/73e3bbd2-b1a1-4ca5-aeb1-16cf0af34f61" />
+
 
 
 
