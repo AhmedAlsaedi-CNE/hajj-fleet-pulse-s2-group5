@@ -9,7 +9,7 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 2. Python 3 (with pip)
 3. Git
 4. **Project archive** ([hajj-fleet-pulse-s2-group5.zip](https://github.com/user-attachments/files/36397756/hajj-fleet-pulse-s2-group5.zip)) downloaded and extracted
-* **Make sure to Extract `hajj-fleet-pulse-s2-group5.zip` to get the project folder. All project files are **already placed in their required paths**—you do not need to move them manually**
+* **Make sure to Extract `hajj-fleet-pulse-s2-group5.zip` to get the project folder. All project files are **`already placed in their required paths`** you do not need to move them manually**
 
 
 ## 2. Start Services & Install Dependencies
