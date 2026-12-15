@@ -80,7 +80,7 @@ python ingest\ingester.py
 
 * Press `Ctrl + C` in PowerShell to stop it once ingestion finishes (or `open a new PowerShell window/tab`), then run the check command..
   
-#### 2.5.2: `Once the first command finishes or is stopped`, run the second command to check the row counts in raw.position, raw.sim_status and raw.load_audit.
+#### 2.5.2: `once you have collected enough records`, run the second command to check the row counts in raw.position, raw.sim_status and raw.load_audit.
 
 at `PowerShell`
 ```
