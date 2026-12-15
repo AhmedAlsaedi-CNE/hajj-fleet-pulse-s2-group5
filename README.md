@@ -3,6 +3,13 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 
 ## 1. Download & Place Files in Exact Paths 
 
+* Before running any commands, make sure the following tools are installed and running on your machine:
+
+1. Docker Desktop (installed and running in the background so docker and docker compose are available)
+2. Python 3 (with pip)
+3.Git
+
+
 After downloading the project files, place each file in its exact path before running any commands:
 
 * **DDL files (`01...`, `02...`, `03...`):** place inside `hajj-fleet-pulse/sql/ddl/`
