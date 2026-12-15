@@ -45,8 +45,8 @@ CREATE INDEX IF NOT EXISTS idx_dq_rejected_pos_id
     ON dq.rejected_position (position_id);
 CREATE INDEX IF NOT EXISTS idx_dq_rejected_reason
     ON dq.rejected_position (reason);
-CREATE INDEX IF NOT EXISTS idx_dq_rejected_hour_reason
-    ON dq.rejected_position (date_trunc('hour', COALESCE(sim_ts, rejected_at)), reason);
+CREATE INDEX IF NOT EXISTS idx_dq_rejected_at_reason
+    ON dq.rejected_position (rejected_at, reason);
 
 DROP VIEW IF EXISTS dq.summary CASCADE;
 CREATE VIEW dq.summary AS
