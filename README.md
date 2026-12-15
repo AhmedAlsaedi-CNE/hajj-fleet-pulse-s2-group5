@@ -30,7 +30,7 @@ pip install -r ingest\requirements.txt
 ```
 * Check: Installation completes without errors.
 
-3.3: Run each DDL script in order against the `transit` database:
+2.3: Run each DDL script in order against the `transit` database:
 
 ```powershell
 Get-Content sql\ddl\01_raw_and_ref.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
