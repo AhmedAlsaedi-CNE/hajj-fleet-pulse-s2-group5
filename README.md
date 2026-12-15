@@ -78,9 +78,10 @@ python ingest\ingester.py
 <img width="1111" height="762" alt="image" src="https://github.com/user-attachments/assets/fb5791e4-2708-476f-aea3-7b7b7c70d514" />
 
 
-* Press `Ctrl + C` in PowerShell to stop it once ingestion finishes (or `open a new PowerShell window/tab`), then run the check command..
-  
-#### 2.5.2: `once you have collected enough records`, run the second command to check the row counts in raw.position, raw.sim_status and raw.load_audit.
+
+- Press `Ctrl + C` in PowerShell to stop it once you have collected enough records (or open a new PowerShell window/tab).
+
+#### 2.5.2: Run the check command to verify row counts in `raw.position`, `raw.sim_status`, and `raw.load_audit`.
 
 at `PowerShell`
 ```
