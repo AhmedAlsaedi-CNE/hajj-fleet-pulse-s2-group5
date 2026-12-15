@@ -75,6 +75,7 @@ at `PowerShell`
 "SELECT count(*) AS pos_cnt FROM raw.position; SELECT count(*) AS status_cnt FROM raw.sim_status; SELECT count(*) AS audit_cnt FROM raw.load_audit;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
 ```
 * Check: Rows are recorded in raw.position, raw.sim_status, and raw.load_audit.
-  
+
+
 
 
