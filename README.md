@@ -17,6 +17,7 @@ After downloading the project files, place each file in its exact path before ru
 1. Start the project containers (`hajj-fleet-pulse-db-1` and `hajj-fleet-pulse-sim-1`) from the repository root:
    
 at `PowerShell`
+```PowerShell
 docker compose up -d
-
+```
 # Check: Both containers show an Up status.
