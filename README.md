@@ -93,7 +93,7 @@ Get-Content sql\transform\dq_pipeline.sql -Raw | docker exec -i hajj-fleet-pulse
 ```
 * Note: dq_pipeline.sql processes and validates raw rows, so give it time to finish before running the check query.
 
-#### 2.6.2: Once the first command finishes, run the second command to check the row counts in silver.position and dq.rejected_position, and inspect dq.summary
+#### 2.6.2: Once the first command finishes, run the second command to check the row counts in `silver.position` and `dq.rejected_position`, and `inspect dq.summary`
 
   at `PowerShell`
   ```
