@@ -10,10 +10,9 @@ from psycopg.types.json import Jsonb
 from websockets.sync.client import connect
 from websockets.exceptions import ConnectionClosed, InvalidHandshake
 
-
 BASE_URL = os.getenv("SIM_HTTP_URL", "http://localhost:8080")
 WS_URL = os.getenv("SIM_WS_URL", "ws://localhost:8080/ws/positions")
-DB_URL = "postgresql://student:student@localhost:5432/transit"
+DB_URL = os.getenv("DATABASE_URL", "postgresql://student:student@localhost:5432/transit")
 
 os.makedirs("logs", exist_ok=True)
 
@@ -21,7 +20,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s",
     handlers=[
-        logging.FileHandler("logs/ingester.log"),
+        logging.FileHandler("logs/ingester.log", encoding="utf-8"),
         logging.StreamHandler()
     ]
 )
@@ -36,27 +35,35 @@ insert_sql = """
 def save_status(conn):
     try:
         with urlopen(BASE_URL + "/status", timeout=5) as response:
-            status = json.loads(response.read())
-
+            status = json.loads(response.read().decode("utf-8"))
     except (URLError, OSError, ValueError) as error:
         logging.warning("Status request failed: %s", error)
-        return
+        return None
 
     with conn.cursor() as cur:
         cur.execute("""
             INSERT INTO raw.sim_status
-            (run_no, window_start, speed_factor, active_buses, payload)
-            VALUES (%s, %s, %s, %s, %s)
+            (running, finished, runs, window_start, window_end, speed_factor, active_buses, raw_status)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         """, (
+            status.get("running"),
+            status.get("finished"),
             status.get("runs"),
             status.get("windowStart"),
+            status.get("windowEnd"),
             status.get("speedFactor"),
             status.get("activeBuses"),
             Jsonb(status)
         ))
 
     conn.commit()
-    logging.info("Simulator status saved!")
+    logging.info(
+        "Simulator status saved (runs=%s, running=%s, finished=%s)",
+        status.get("runs"),
+        status.get("running"),
+        status.get("finished")
+    )
+    return status
 
 
 def flush_batch(conn, batch):
@@ -82,7 +89,6 @@ def flush_batch(conn, batch):
         ))
 
     conn.commit()
-
     logging.info("Inserted %s records", len(batch))
     batch.clear()
 
@@ -113,8 +119,9 @@ def main():
                             if message is not None:
                                 retry_delay = 1
                                 data = json.loads(message)
+                                positions = data.get("positions") or {}
 
-                                for position in data["positions"].values():
+                                for position in positions.values():
                                     batch.append((
                                         position.get("bId"),
                                         position.get("st"),
@@ -138,9 +145,7 @@ def main():
                     flush_batch(conn, batch)
 
                     logging.warning("Disconnected: %s", error)
-                    logging.info(
-                        "Retrying in %s seconds", retry_delay
-                    )
+                    logging.info("Retrying in %s seconds", retry_delay)
 
                     retry_until = time.monotonic() + retry_delay
 
