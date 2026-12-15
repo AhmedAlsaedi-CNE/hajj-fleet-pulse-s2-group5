@@ -40,7 +40,7 @@ Get-Content sql\ddl\03_silver_and_dq.sql -Raw | docker exec -i hajj-fleet-pulse-
 ```
 * Check: Every command exits with no ERROR.
 
-### 2.4. Load Reference & 3NF Data
+### 2.4: Load Reference & 3NF Data
 
 #### 2.4.1: Run the first command to load the reference data, `3NF` tables, and zones into the database. Wait for it to finish before running the second command:
    
@@ -57,5 +57,24 @@ at `PowerShell`
 "SELECT count(*) AS plans_raw FROM ref.plans; SELECT count(*) AS buses_raw FROM ref.buses; SELECT count(*) AS bus_plans_raw FROM ref.bus_plans; SELECT count(*) AS zones_cnt FROM ref.zone; SELECT count(*) AS bus_3nf_cnt FROM ref.bus_3nf;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
 ```
 * Check: Reference, 3NF, and zone tables are populated.
+
+### 2.5: Ingest Raw Data
+
+#### 2.5.1: Run the first command to ingest raw data from the simulator into the database.
+
+at `PowerShell`
+```powershell
+python ingest\ingester.py
+```
+* Note: ingester.py takes some time to finish, wait for it before checking the counts.
+  
+#### 2.5.2: `Once the first command finishes`, run the second command to check the row counts in raw.position, raw.sim_status, and raw.load_audit
+
+at `PowerShell`
+```
+"SELECT count(*) AS pos_cnt FROM raw.position; SELECT count(*) AS status_cnt FROM raw.sim_status; SELECT count(*) AS audit_cnt FROM raw.load_audit;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+```
+* Check: Rows are recorded in raw.position, raw.sim_status, and raw.load_audit.
+  
 
 
