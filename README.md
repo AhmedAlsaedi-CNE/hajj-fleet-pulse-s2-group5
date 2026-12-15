@@ -8,17 +8,9 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 1. Docker Desktop (installed and running in the background so docker and docker compose are available)
 2. Python 3 (with pip)
 3. Git
-4. Download ([hajj-fleet-pulse-s2-group5.zip](https://github.com/user-attachments/files/36397756/hajj-fleet-pulse-s2-group5.zip))
+4. **Project archive** ([hajj-fleet-pulse-s2-group5.zip](https://github.com/user-attachments/files/36397756/hajj-fleet-pulse-s2-group5.zip)) downloaded and extracted
+* **Make sure to Extract `hajj-fleet-pulse-s2-group5.zip` to get the project folder. All project files are **already placed in their required paths**—you do not need to move them manually**
 
-
-### After downloading the project main file, place each file in its exact path before running any commands:
-#### **note**: All project files are already organized on the `main` branch relative to the project root (`hajj-fleet-pulse-s2-group5/`)
-* **DDL files (`01...`, `02...`, `03...`):** place inside `hajj-fleet-pulse/sql/ddl/`
-* **Data quality & transformation pipeline (`dq_pipeline.sql` and any follow-up transform SQL files):** place inside `hajj-fleet-pulse/sql/transform/`
-* **Ingestion & reference Python scripts (`ingester.py`, `load_reference.py`, and `requirements.txt`):** place inside `hajj-fleet-pulse/ingest/`
--
--
--
 
 ## 2. Start Services & Install Dependencies
 Before running the commands below, open **PowerShell** inside the `hajj-fleet-pulse` project folder:
