@@ -48,7 +48,7 @@ at `PowerShell`
 ```powershell
 python ingest\load_reference.py
 ```
-* _Note: load_reference.py takes some time to finish, wait for it before running the check query._
+* Note: load_reference.py takes some time to finish, wait for it before running the check query.
 
 #### 2.4.2:  `Once the first command finishes`, run the second command to check the row counts across the reference, 3NF, and zone tables:
 
