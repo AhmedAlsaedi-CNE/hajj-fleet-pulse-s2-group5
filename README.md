@@ -10,8 +10,10 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 3. Git
 
 
-### After downloading the project files, place each file in its exact path before running any commands:
+### Getting the Project
 * **Download and extract ([hajj-fleet-pulse-student-basic-1.0.0 (1).zip](https://github.com/user-attachments/files/36396796/hajj-fleet-pulse-student-basic-1.0.0.1.zip)) to get the hajj-fleet-pulse/ base folder.**
+  
+### All project files are already organized in the `main` branch of the `hajj-fleet-pulse-s2-group5` repository (`hajj-fleet-pulse` project layout):
 
 * **DDL files (`01...`, `02...`, `03...`):** place inside `hajj-fleet-pulse/sql/ddl/`
 * **Data quality & transformation pipeline (`dq_pipeline.sql` and any follow-up transform SQL files):** place inside `hajj-fleet-pulse/sql/transform/`
