@@ -22,9 +22,11 @@ Before running the commands below, open **PowerShell** inside the `hajj-fleet-pu
    
 after running the Docker, at `PowerShell`
 ```PowerShell
+docker compose down -v
 docker compose up -d
 ```
-* Check: Both containers show an Up status.
+- Note: `docker compose down -v` removes existing containers and volumes for a clean start (omit it if you want to keep existing data).
+- Check: Both containers show an Up status.
 
 ### 2.2: Install the Python dependencies for ingestion and reference loading:
 
