@@ -4,7 +4,7 @@ CREATE SCHEMA IF NOT EXISTS dq;
 DROP TABLE IF EXISTS silver.position CASCADE;
 CREATE TABLE silver.position (
     position_id     bigint PRIMARY KEY,
-    bid             bigint NOT NULL REFERENCES ref.bus_3nf(b_id),
+    b_id             bigint NOT NULL REFERENCES ref.bus_3nf(b_id),
     bus_id_key      text REFERENCES ref.bus_plan_3nf(bus_id_key),
     run_no          integer NOT NULL,
     st              bigint NOT NULL,
@@ -23,10 +23,10 @@ CREATE TABLE silver.position (
     CONSTRAINT chk_silver_ang CHECK (ang IS NULL OR (ang >= 0 AND ang <= 360))
 );
 
-CREATE UNIQUE INDEX IF NOT EXISTS uq_silver_position_bid_run_sim_ts
-    ON silver.position (bid, run_no, sim_ts);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_silver_position_b_id_run_sim_ts
+    ON silver.position (b_id, run_no, sim_ts);
 CREATE INDEX IF NOT EXISTS idx_silver_position_bus_run_ts
-    ON silver.position (bid, run_no, sim_ts);
+    ON silver.position (b_id, run_no, sim_ts);
 CREATE INDEX IF NOT EXISTS idx_silver_position_geom
     ON silver.position USING gist (geom);
 CREATE INDEX IF NOT EXISTS idx_silver_position_geom_utm
