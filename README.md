@@ -20,4 +20,4 @@ at `PowerShell`
 ```PowerShell
 docker compose up -d
 ```
-# Check: Both containers show an Up status.
+* ** Check: Both containers show an Up status.
