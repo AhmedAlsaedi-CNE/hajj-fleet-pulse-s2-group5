@@ -29,6 +29,3 @@ The pipeline enforces validation checks covering duplicate/repeated `(b_id, dt)`
 * **Reference Tables (`ref.*`):** Verified across `bus_3nf` (`2,090`), `bus_plan_3nf` (`2,090`), `plan_zone` (`284`), `plan_3nf` (`57`), `zone` (`36`), `office` (`21`), `carrier` (`15`), `company` (`3`), `plan_type` (`2`), and `transport_type` (`1`), linked via foreign keys (`bid` -> `ref.bus_3nf.b_id` and `bus_id_key` -> `ref.bus_plan_3nf.bus_id_key`).
 * **Simulator Comparison & Coverage:** `dq.summary` enables comparing hourly rejection counts (`rejected_count`) and failure reasons against simulator (`sim`) fault logs. The `111,275` accepted rows reflect active telemetry during the captured window rather than requiring every one of the `2,090` buses in `ref.bus_3nf` to report in that window.
 
-## 3. 3NF Schema & Referential Integrity
-‪<img width="2851" height="3421" alt="mermaid-diagram-2026-12-15-145548" src="https://github.com/user-attachments/assets/34a1bb98-475b-496b-aba0-a41528479d2a" />
-‬
