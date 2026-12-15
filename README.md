@@ -69,7 +69,7 @@ python ingest\ingester.py
 * Note:`ingester.py` keeps running in a loop and may repeat status logs like `Simulator status saved (running=False, finished=True)` instead of exiting automatically.
 <img width="1243" height="142" alt="image" src="https://github.com/user-attachments/assets/14e8e0d4-eb0b-42aa-bfbe-9ff4fef4a598" />
 
-* Press `Ctrl + C` in PowerShell to stop it once ingestion finishes, or open new page in PowerShell, then run the check command.
+* Press `Ctrl + C` in PowerShell to stop it once ingestion finishes (or `open a new PowerShell window/tab`), then run the check command..
   
 #### 2.5.2: `Once the first command finishes`, run the second command to check the row counts in raw.position, raw.sim_status, and raw.load_audit
 
