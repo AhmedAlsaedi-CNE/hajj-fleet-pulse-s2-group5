@@ -25,7 +25,7 @@ Before running the commands below, open **PowerShell** inside the `hajj-fleet-pu
 - **From File Explorer:** Open the `hajj-fleet-pulse` folder, right-click empty space inside it, and select **Open in Terminal** (or **Open PowerShell window here**).
   
 ### 2.1: Start the project containers (`hajj-fleet-pulse-db-1` and `hajj-fleet-pulse-sim-1`) from the repository root:
-   
+   **Note:** Make sure **Docker Desktop** is open and running before running the command below; otherwise `docker compose` will fail to connect to the Docker daemon.
 at `PowerShell`
 ```PowerShell
 docker compose up -d
