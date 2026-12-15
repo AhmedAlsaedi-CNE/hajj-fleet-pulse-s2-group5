@@ -11,15 +11,11 @@ After downloading the project files, place each file in its exact path before ru
 -
 -
 -
-بعدين نكتب باقي خطوات التشغيل هنا بعد milestone 3,4
--
--
--
 
 ### 2. Start Services & Install Dependencies
 
 1. Start the project containers (`hajj-fleet-pulse-db-1` and `hajj-fleet-pulse-sim-1`) from the repository root:
-
+at `PowerShell`
 ```powershell
 docker compose up -d
 
