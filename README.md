@@ -93,13 +93,13 @@ Get-Content sql\transform\dq_pipeline.sql -Raw | docker exec -i hajj-fleet-pulse
 ```
 * Note: dq_pipeline.sql processes and validates raw rows, so give it time to finish before running the check query.
 
-#### 2.6.2: `Once the first command finishes`, run the second command to check the row counts in silver.position and dq.rejected_position
+#### 2.6.2: Once the first command finishes, run the second command to check the row counts in silver.position and dq.rejected_position, and inspect dq.summary
 
   at `PowerShell`
   ```
-  "SELECT count(*) AS silver_cnt FROM silver.position; SELECT count(*) AS rejected_cnt FROM dq.rejected_position;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+"SELECT count(*) AS silver_cnt FROM silver.position; SELECT count(*) AS rejected_cnt FROM dq.rejected_position; SELECT * FROM dq.summary LIMIT 20;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
   ```
-* Check: Valid rows are loaded into silver.position and invalid rows are recorded in dq.rejected_position.
+* Check: Valid rows are loaded into silver.position, invalid rows are recorded in dq.rejected_position, and dq.summary returns hourly rejection counts by reason.
 
 
 
