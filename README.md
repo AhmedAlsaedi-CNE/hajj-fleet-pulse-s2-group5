@@ -3,7 +3,7 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 
 ## 1. Download & Place Files in Exact Paths 
 
-### Before running any commands, make sure the following tools/files are installed and running on your machine:
+### make sure the following tools/files are ready on your machine:
 
 1. Docker Desktop (installed and running in the background so docker and docker compose are available)
 2. Python 3 (with pip)
