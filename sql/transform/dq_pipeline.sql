@@ -11,7 +11,7 @@ WITH runs_src AS (
 matched_runs AS (
     SELECT
         rp.position_id,
-        rp.b_id,
+        rp.bid AS b_id,
         rp.st,
         rp.dt,
         rp.lt,
@@ -41,15 +41,15 @@ matched_runs AS (
             ELSE NULL
         END AS geom_cand,
         ROW_NUMBER() OVER (
-            PARTITION BY rp.b_id, COALESCE(r.run_no, rp.run_no, 1), rp.dt
+            PARTITION BY rp.bid, COALESCE(r.run_no, rp.run_no, 1), rp.dt
             ORDER BY rp.position_id ASC
         ) AS rn_bus_dt,
         ROW_NUMBER() OVER (
-            PARTITION BY rp.b_id, rp.st, rp.dt, rp.lt, rp.ln
+            PARTITION BY rp.bid, rp.st, rp.dt, rp.lt, rp.ln
             ORDER BY rp.position_id ASC
         ) AS rn_exact
     FROM raw.position rp
-    LEFT JOIN ref.bus_3nf b ON b.b_id = rp.b_id
+    LEFT JOIN ref.bus_3nf b ON b.b_id = rp.bid
     LEFT JOIN LATERAL (
         SELECT rs.*
         FROM runs_src rs
