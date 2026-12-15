@@ -30,4 +30,5 @@ The pipeline enforces validation checks covering duplicate/repeated `(b_id, dt)`
 * **Simulator Comparison & Coverage:** `dq.summary` enables comparing hourly rejection counts (`rejected_count`) and failure reasons against simulator (`sim`) fault logs. The `111,275` accepted rows reflect active telemetry during the captured window rather than requiring every one of the `2,090` buses in `ref.bus_3nf` to report in that window.
 
 ## 3. 3NF Schema & Referential Integrity
-‪mermaid-diagram-2026-12-15-145548.png‬
+‪<img width="2851" height="3421" alt="mermaid-diagram-2026-12-15-145548" src="https://github.com/user-attachments/assets/34a1bb98-475b-496b-aba0-a41528479d2a" />
+‬
