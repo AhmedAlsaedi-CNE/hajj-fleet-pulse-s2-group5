@@ -11,7 +11,7 @@ WITH runs_src AS (
 matched_runs AS (
     SELECT
         rp.position_id,
-        rp.bid,
+        rp.b_id,
         rp.st,
         rp.dt,
         rp.lt,
@@ -41,15 +41,15 @@ matched_runs AS (
             ELSE NULL
         END AS geom_cand,
         ROW_NUMBER() OVER (
-            PARTITION BY rp.bid, COALESCE(r.run_no, rp.run_no, 1), rp.dt
+            PARTITION BY rp.b_id, COALESCE(r.run_no, rp.run_no, 1), rp.dt
             ORDER BY rp.position_id ASC
         ) AS rn_bus_dt,
         ROW_NUMBER() OVER (
-            PARTITION BY rp.bid, rp.st, rp.dt, rp.lt, rp.ln
+            PARTITION BY rp.b_id, rp.st, rp.dt, rp.lt, rp.ln
             ORDER BY rp.position_id ASC
         ) AS rn_exact
     FROM raw.position rp
-    LEFT JOIN ref.bus_3nf b ON b.b_id = rp.bid
+    LEFT JOIN ref.bus_3nf b ON b.b_id = rp.b_id
     LEFT JOIN LATERAL (
         SELECT rs.*
         FROM runs_src rs
@@ -62,7 +62,7 @@ pre_filtered AS (
     SELECT
         m.*,
         CASE
-            WHEN m.bid IS NULL OR NOT m.known_bus
+            WHEN m.b_id IS NULL OR NOT m.known_bus
                 THEN 'unknown_bus_id'
             WHEN m.st IS NULL OR m.dt IS NULL OR m.lt IS NULL OR m.ln IS NULL
                  OR (m.sp IS NOT NULL AND (m.sp < 0 OR m.sp > 220))
@@ -86,11 +86,11 @@ valid_candidates AS (
     SELECT
         pf.*,
         LAG(pf.sim_ts) OVER (
-            PARTITION BY pf.bid, pf.run_no
+            PARTITION BY pf.b_id, pf.run_no
             ORDER BY pf.sim_ts ASC, pf.position_id ASC
         ) AS prev_sim_ts,
         LAG(pf.geom_cand) OVER (
-            PARTITION BY pf.bid, pf.run_no
+            PARTITION BY pf.b_id, pf.run_no
             ORDER BY pf.sim_ts ASC, pf.position_id ASC
         ) AS prev_geom
     FROM pre_filtered pf
@@ -117,7 +117,7 @@ sequence_checked AS (
 final_decisions AS (
     SELECT
         pf.position_id,
-        pf.bid,
+        pf.b_id,
         pf.run_no,
         pf.st,
         pf.dt,
@@ -149,17 +149,17 @@ INSERT INTO silver.position (
 )
 SELECT
     fd.position_id,
-    fd.bid,
+    fd.b_id,
     (
         SELECT bp.bus_id_key
         FROM ref.bus_plan_3nf bp
         LEFT JOIN ref.plan_3nf p ON p.plan_id = bp.plan_id
-        WHERE bp.b_id = fd.bid
+        WHERE bp.b_id = fd.b_id
           AND (
               p.timing_start_at IS NULL
               OR p.timing_end_at IS NULL
-              OR p.timing_start_at !~ '^\d{4}-\d{2}-\d{2}'
-              OR p.timing_end_at !~ '^\d{4}-\d{2}-\d{2}'
+              OR p.timing_start_at !~ '^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}'
+              OR p.timing_end_at !~ '^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}'
               OR (
                   fd.sim_ts >= (p.timing_start_at::timestamptz - interval '6 hours')
                   AND fd.sim_ts <= (p.timing_end_at::timestamptz + interval '6 hours')
