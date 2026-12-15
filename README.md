@@ -75,7 +75,8 @@ at `PowerShell`
 python ingest\ingester.py
 ```
 * Note:`ingester.py` keeps running in a loop and may repeat status logs like `Simulator status saved (running=False, finished=True)` instead of exiting automatically.
-<img width="1243" height="142" alt="image" src="https://github.com/user-attachments/assets/14e8e0d4-eb0b-42aa-bfbe-9ff4fef4a598" />
+<img width="1111" height="762" alt="image" src="https://github.com/user-attachments/assets/fb5791e4-2708-476f-aea3-7b7b7c70d514" />
+
 
 * Press `Ctrl + C` in PowerShell to stop it once ingestion finishes (or `open a new PowerShell window/tab`), then run the check command..
   
