@@ -76,6 +76,24 @@ at `PowerShell`
 ```
 * Check: Rows are recorded in raw.position, raw.sim_status, and raw.load_audit.
 
+### 2.6: Data Quality & Transformation
+
+### 2.6.1: Run the first command to clean, validate, and transform raw positions into `silver.position` and log rejected rows into `dq.rejected_position`.
+
+at `PowerShell`
+```
+Get-Content sql\transform\dq_pipeline.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+```
+* Note: dq_pipeline.sql processes and validates raw rows, so give it time to finish before running the check query.
+
+  ### 2.6.2: `Once the first command finishes`, run the second command to check the row counts in silver.position and dq.rejected_position
+
+  at `PowerShell`
+  ```
+  SELECT count(*) AS silver_cnt FROM silver.position; SELECT count(*) AS rejected_cnt FROM dq.rejected_position;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+  ```
+* Check: Valid rows are loaded into silver.position and invalid rows are recorded in dq.rejected_position.
+
 
 
 
