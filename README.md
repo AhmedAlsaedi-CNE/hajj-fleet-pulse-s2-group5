@@ -23,6 +23,7 @@ docker compose up -d
 *Check: Both containers show an Up status.
 
 2.Install the Python dependencies for ingestion and reference loading:
+
 at `PowerShell`
 ```PowerShell
 pip install -r ingest\requirements.txt
