@@ -1,3 +1,6 @@
+CREATE SCHEMA IF NOT EXISTS raw;
+CREATE SCHEMA IF NOT EXISTS ref;
+
 CREATE TABLE IF NOT EXISTS raw.position (
     position_id  bigserial PRIMARY KEY,
     b_id         bigint,
