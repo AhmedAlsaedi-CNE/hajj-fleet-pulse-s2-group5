@@ -40,7 +40,7 @@ Get-Content sql\ddl\03_silver_and_dq.sql -Raw | docker exec -i hajj-fleet-pulse-
 ```
 * Check: Every command exits with no ERROR.
 
-  ### 2.4. Load Reference & 3NF Data
+### 2.4. Load Reference & 3NF Data
 
 #### 2.4.1: Run the first command to load the reference data, `3NF` tables, and zones into the database. Wait for it to finish before running the second command:
    
@@ -50,5 +50,11 @@ python ingest\load_reference.py
 ```
 
 #### 2.4.2:  `Once the first command finishes`, run the second command to check the row counts across the reference, 3NF, and zone tables:
+
+at `PowerShell`
+```powershell
+"SELECT count(*) AS plans_raw FROM ref.plans; SELECT count(*) AS buses_raw FROM ref.buses; SELECT count(*) AS bus_plans_raw FROM ref.bus_plans; SELECT count(*) AS zones_cnt FROM ref.zone; SELECT count(*) AS bus_3nf_cnt FROM ref.bus_3nf;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+```
+* Check: Reference, 3NF, and zone tables are populated.
 
 
