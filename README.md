@@ -1,7 +1,7 @@
 # Hajj-fleet-pulse
 CEN2901 Data Engineering Project - Section 2, Group 5
 
-### 1. Download & Place Files in Exact Paths 
+## 1. Download & Place Files in Exact Paths 
 
 After downloading the project files, place each file in its exact path before running any commands:
 
@@ -12,7 +12,7 @@ After downloading the project files, place each file in its exact path before ru
 -
 -
 
-### 2. Start Services & Install Dependencies
+## 2. Start Services & Install Dependencies
 
 2.1: Start the project containers (`hajj-fleet-pulse-db-1` and `hajj-fleet-pulse-sim-1`) from the repository root:
    
