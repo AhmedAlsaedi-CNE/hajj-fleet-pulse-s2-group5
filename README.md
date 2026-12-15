@@ -107,6 +107,13 @@ Get-Content sql\transform\dq_pipeline.sql -Raw | docker exec -i hajj-fleet-pulse
 "SELECT count(*) AS silver_cnt FROM silver.position; SELECT count(*) AS rejected_cnt FROM dq.rejected_position; SELECT * FROM dq.summary LIMIT 20;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
   ```
 * Check: Valid rows are loaded into silver.position, invalid rows are recorded in dq.rejected_position, and dq.summary returns hourly rejection counts by reason.
+  
+#### 2.6.3: Verify that all schemas, tables, and views exist across `raw`, `ref`, `silver`, and `dq`:
+at `PowerShell`
+```powershell
+"SELECT table_schema, table_name, table_type FROM information_schema.tables WHERE table_schema IN ('raw', 'ref', 'silver', 'dq') ORDER BY table_schema, table_name;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+```
+- Check: Expected tables and `dq.summary` view appear in the output without missing objects.
 
 
 
