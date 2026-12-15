@@ -229,6 +229,35 @@ def populate_3nf(conn):
             WHERE transport_type_name IS NOT NULL
             ON CONFLICT (transport_type_name) DO NOTHING;
 
+            INSERT INTO ref.plan_3nf (
+                plan_id, company_id, office_id, plan_type_id, transport_type_id,
+                period, number_of_buses, allocated_haj, timing_start_at,
+                timing_start_at_hijri, timing_end_at, timing_end_at_hijri,
+                path_geom, internal_path, updated_at
+            )
+            SELECT
+                p.plan_id,
+                c.company_id,
+                o.office_id,
+                pt.plan_type_id,
+                tt.transport_type_id,
+                p.period,
+                p.number_of_buses,
+                p.allocated_haj,
+                p.timing_start_at,
+                p.timing_start_at_hijri,
+                p.timing_end_at,
+                p.timing_end_at_hijri,
+                p.path_geom,
+                p.internal_path,
+                p.updated_at
+            FROM ref.plans p
+            JOIN ref.company c ON c.company_name = COALESCE(NULLIF(BTRIM(p.owner_company_name), ''), 'UNKNOWN_COMPANY')
+            JOIN ref.office o ON o.office_number = COALESCE(NULLIF(BTRIM(p.owner_office_number), ''), 'UNKNOWN_OFFICE')
+            JOIN ref.plan_type pt ON pt.plan_type_name = COALESCE(NULLIF(BTRIM(p.plan_type_name), ''), 'UNKNOWN_PLAN_TYPE')
+            JOIN ref.transport_type tt ON tt.transport_type_name = COALESCE(NULLIF(BTRIM(p.transport_type_name), ''), 'UNKNOWN_TRANSPORT_TYPE')
+            ON CONFLICT (plan_id) DO NOTHING;
+
             WITH raw_zones AS (
                 SELECT
                     COALESCE(NULLIF(BTRIM(get_parking_name), ''), 'get_parking') AS zone_name,
@@ -319,37 +348,9 @@ def populate_3nf(conn):
                 az.zone_id,
                 pz.role
             FROM prepared_zones pz
+            JOIN ref.plan_3nf p3 ON p3.plan_id = pz.plan_id
             JOIN all_zones az ON md5(az.geom_wkt) = md5(pz.geom_wkt)
             ON CONFLICT (plan_id, zone_id, role) DO NOTHING;
-
-            INSERT INTO ref.plan_3nf (
-                plan_id, company_id, office_id, plan_type_id, transport_type_id,
-                period, number_of_buses, allocated_haj, timing_start_at,
-                timing_start_at_hijri, timing_end_at, timing_end_at_hijri,
-                path_geom, internal_path, updated_at
-            )
-            SELECT
-                p.plan_id,
-                c.company_id,
-                o.office_id,
-                pt.plan_type_id,
-                tt.transport_type_id,
-                p.period,
-                p.number_of_buses,
-                p.allocated_haj,
-                p.timing_start_at,
-                p.timing_start_at_hijri,
-                p.timing_end_at,
-                p.timing_end_at_hijri,
-                p.path_geom,
-                p.internal_path,
-                p.updated_at
-            FROM ref.plans p
-            JOIN ref.company c ON c.company_name = COALESCE(NULLIF(BTRIM(p.owner_company_name), ''), 'UNKNOWN_COMPANY')
-            JOIN ref.office o ON o.office_number = COALESCE(NULLIF(BTRIM(p.owner_office_number), ''), 'UNKNOWN_OFFICE')
-            JOIN ref.plan_type pt ON pt.plan_type_name = COALESCE(NULLIF(BTRIM(p.plan_type_name), ''), 'UNKNOWN_PLAN_TYPE')
-            JOIN ref.transport_type tt ON tt.transport_type_name = COALESCE(NULLIF(BTRIM(p.transport_type_name), ''), 'UNKNOWN_TRANSPORT_TYPE')
-            ON CONFLICT (plan_id) DO NOTHING;
 
             INSERT INTO ref.bus_3nf (b_id, company_id, carrier_id, plate, category, seats)
             SELECT DISTINCT ON (b.bus_id)
