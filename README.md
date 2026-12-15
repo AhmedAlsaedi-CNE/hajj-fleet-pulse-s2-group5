@@ -74,7 +74,7 @@ at `PowerShell`
 ```powershell
 python ingest\ingester.py
 ```
-* Note:`ingester.py` keeps running in a loop and may repeat status logs like `Simulator status saved (running=False, finished=True)` instead of exiting automatically.
+*Note: ingester.py runs in a continuous loop, periodically logging simulator status (such as running=True, finished=False during active streaming, or running=False, finished=True if a previous run has already completed) and inserting incoming batches instead of exiting automatically.
 <img width="1111" height="762" alt="image" src="https://github.com/user-attachments/assets/fb5791e4-2708-476f-aea3-7b7b7c70d514" />
 
 
