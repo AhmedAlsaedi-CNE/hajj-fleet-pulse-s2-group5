@@ -144,7 +144,7 @@ Get-Content sql\transform\04_trajectories.sql -Raw | docker exec -i hajj-fleet-p
 ```powershell
 Get-Content sql\transform\05_zone_events.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
 ```
-* Check: 2044 trajectories in SRID 32637, and every bus (2090) appears in `mob.bus_trip_status`.
+* Check: trajectory count (e.g., ~0–2225 trajectories depending on stream progress/simulator runs) in SRID 32637, and every bus (2090) in SRID 32637, and every bus (2090) appears in `mob.bus_trip_status`.
 
 #### 2.7.4: Zone diagnostics (optional, read-only, run AFTER 2.7.3)
 ```powershell
