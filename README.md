@@ -120,3 +120,22 @@ at `PowerShell`
 
 
 
+
+
+### 2.7: Trajectories & Zone Events (Milestone 3)
+
+#### 2.7.1: Gap analysis (read-only, justifies the 5-minute gap threshold)
+```powershell
+Get-Content sql\checks\m3_00_gap_analysis.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+```
+
+#### 2.7.2: Build trajectories (`mob.bus_run`)
+```powershell
+Get-Content sql\transform\04_trajectories.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+```
+
+#### 2.7.3: Zone events (`mob.zone_area`, `mob.zone_visit`, `mob.bus_zone_summary`, `mob.bus_trip_status`)
+```powershell
+Get-Content sql\transform\05_zone_events.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+```
+* Check: 2044 trajectories in SRID 32637, and every bus (2090) appears in `mob.bus_trip_status`.
