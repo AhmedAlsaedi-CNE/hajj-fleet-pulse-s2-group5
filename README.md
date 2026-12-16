@@ -161,7 +161,7 @@ Make sure Milestone 3 is completed before running the following commands.
 at `PowerShell`
 
 ```powershell
-Get-Content sql\milestone4\06_speed_analysis.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\analytics\06_speed_analysis.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 
 * Check: `analytics.bus_speed` and `analytics.plan_speed` views are created, and the five slowest transport plans and zone stop statistics are displayed.
@@ -171,7 +171,7 @@ Get-Content sql\milestone4\06_speed_analysis.sql -Raw | docker exec -i hajj-flee
 at `PowerShell`
 
 ```powershell
-Get-Content sql\milestone4\07_index_performance.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\analytics\07_index_performance.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 
 * Check: Execution plans before and after indexing, execution times, index creation times, and index sizes are displayed.
