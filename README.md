@@ -15,7 +15,7 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 ## 2. Start Services & Install Dependencies
 Before running the commands below, open **PowerShell** inside the `hajj-fleet-pulse-s2-group5` project folder:
 
-- **From File Explorer:** Open the `hajj-fleet-pulse-s2-group5` folder, right-click empty space inside it, and select **Open in Terminal** (or **Open PowerShell window here**).
+- **From File Explorer:** go to the `hajj-fleet-pulse-s2-group5` folder, right-click; **Open in Terminal** (or **Open PowerShell window here**).
   
 ### 2.1: Start the project containers (`hajj-fleet-pulse-db-1` and `hajj-fleet-pulse-sim-1`) from the repository root:
 
