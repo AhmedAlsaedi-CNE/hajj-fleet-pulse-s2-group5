@@ -132,7 +132,7 @@ at `PowerShell`
 
 #### 2.7.1: Gap analysis (read-only, justifies the 5-minute gap threshold)
 ```powershell
-Get-Content sql\checks\m3_00_gap_analysis.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+Get-Content sql\transform\04_trajectories.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 
 #### 2.7.2: Build trajectories (`mob.bus_run`)
