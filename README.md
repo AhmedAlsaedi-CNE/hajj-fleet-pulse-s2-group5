@@ -145,3 +145,9 @@ Get-Content sql\transform\04_trajectories.sql -Raw | docker exec -i hajj-fleet-p
 Get-Content sql\transform\05_zone_events.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 * Check: 2044 trajectories in SRID 32637, and every bus (2090) appears in `mob.bus_trip_status`.
+
+#### 2.7.4: Zone diagnostics (optional, read-only, run AFTER 2.7.3)
+```powershell
+Get-Content sql\checks\m3_01_zone_diagnostics.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+```
+* Explains the stop threshold (30 s) and the gate check: gate vs pickup distance, dwell times, speed inside zones.
