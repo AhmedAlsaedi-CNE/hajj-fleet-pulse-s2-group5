@@ -151,3 +151,28 @@ Get-Content sql\transform\05_zone_events.sql -Raw | docker exec -i hajj-fleet-pu
 Get-Content sql\checks\m3_01_zone_diagnostics.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
 ```
 * Explains the stop threshold (30 s) and the gate check: gate vs pickup distance, dwell times, speed inside zones.
+
+### 2.8: Speed Analysis & Index Performance (Milestone 4)
+
+Make sure Milestone 3 is completed before running the following commands.
+
+#### 2.8.1: Calculate bus and transport plan average speeds
+
+at `PowerShell`
+
+```powershell
+Get-Content sql\milestone4\06_speed_analysis.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+```
+
+* Check: `analytics.bus_speed` and `analytics.plan_speed` views are created, and the five slowest transport plans and zone stop statistics are displayed.
+
+#### 2.8.2: Run index performance benchmarks
+
+at `PowerShell`
+
+```powershell
+Get-Content sql\milestone4\07_index_performance.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+```
+
+* Check: Execution plans before and after indexing, execution times, index creation times, and index sizes are displayed.
+
