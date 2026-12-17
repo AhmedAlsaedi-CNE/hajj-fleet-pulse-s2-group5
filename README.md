@@ -30,13 +30,30 @@ If your terminal is **not** in that folder (for example, after extracting a `.zi
 ```
    **Note:** Make sure **Docker Desktop** is open and running before running the command below; otherwise `docker compose` will fail to connect to the Docker daemon.
    
-after running the Docker, at `PowerShell`
-```PowerShell
+#### Step 1: Clean up old containers and data
+
+at `PowerShell`
+```powershell
 docker compose down -v
+```
+**Warning:** this **deletes the project's database data**. Run it for the first setup or a full reset.
+
+#### Start the containers
+
+at `PowerShell`
+```powershell
 docker compose up -d
 ```
-- Note: `docker compose down -v` removes existing containers and volumes for a clean start (omit it if you want to keep existing data).
-- Check: Both containers show an Up status.
+
+#### Check the status
+
+at `PowerShell`
+```powershell
+docker compose ps
+```
+
+Expected output 
+<img width="1891" height="413" alt="image" src="https://github.com/user-attachments/assets/a13683d7-623c-42bd-a94a-21191780d26c" />
 
 ### 2.2: Install the Python dependencies for ingestion and reference loading:
 
