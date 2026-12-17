@@ -57,7 +57,8 @@ docker compose exec sim printenv SIM_CONFIG_FILE
 ```
 
 Expected output 
-<img width="1862" height="583" alt="image" src="https://github.com/user-attachments/assets/d995c1b2-a9d9-4263-adc2-3bfef0591bd6" />
+<img width="1887" height="565" alt="image" src="https://github.com/user-attachments/assets/5d35f8ed-1b23-4702-85e9-cf2e252701ef" />
+
 
 
 ### 2.2: Install the Python dependencies for ingestion and reference loading:
