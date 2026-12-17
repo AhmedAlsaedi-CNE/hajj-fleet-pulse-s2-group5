@@ -95,7 +95,7 @@ python ingest\load_reference.py
 
 at `PowerShell`
 ```powershell
-"SELECT count(*) AS plans_raw FROM ref.plans; SELECT count(*) AS buses_raw FROM ref.buses; SELECT count(*) AS bus_plans_raw FROM ref.bus_plans; SELECT count(*) AS zones_cnt FROM ref.zone; SELECT count(*) AS bus_3nf_cnt FROM ref.bus_3nf;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+"SELECT count(*) AS plans_raw FROM ref.plans; SELECT count(*) AS buses_raw FROM ref.buses; SELECT count(*) AS bus_plans_raw FROM ref.bus_plans; SELECT count(*) AS zones_cnt FROM ref.zone; SELECT count(*) AS bus_3nf_cnt FROM ref.bus_3nf;" | docker exec -i hajj-fleet-pulse-se2-group5-db-1 psql -U student -d transit
 ```
 * Check: Reference, 3NF, and zone tables are populated.
 
