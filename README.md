@@ -44,6 +44,7 @@ docker compose down -v
 
 at `PowerShell`
 ```powershell
+docker compose up -d
 docker compose up -d --force-recreate sim
 ```
 
