@@ -208,3 +208,12 @@ Get-Content sql\analytics\07_index_performance.sql -Raw | docker exec -i hajj-fl
 
 * Check: Execution plans before and after indexing, execution times, index creation times, and index sizes are displayed.
 
+
+## AI tools used
+
+As allowed by the course rules, the team used AI assistants. Every team member reviewed the code and can explain every line we submit.
+
+| Tool | Used for |
+|---|---|
+| Claude (Anthropic) | Milestone 3: `04_trajectories.sql`, `05_zone_events.sql` and the checks in `sql/checks/m3_*`, including choosing and validating the gap threshold and zone margins against the simulator fault log. Milestone 1: `m1_row_count_report.sql`. Docs: `data_quality_report.md` and `fault_test_results.md`. Guidance for running the stack and testing with the course fault profile. |
+| ChatGPT (OpenAI) | Milestone 1: `ingester.py` and `load_reference.py`. Milestone 2: the 3NF schema (`sql/ddl/`), the ER diagram and `dq_pipeline.sql`. Milestone 4: `06_speed_analysis.sql` and `07_index_performance.sql`. |
