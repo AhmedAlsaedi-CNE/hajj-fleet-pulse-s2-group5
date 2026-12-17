@@ -29,6 +29,7 @@ Before running the commands below, open **PowerShell** inside the `hajj-fleet-pu
 ```PowerShell
   cd hajj-fleet-pulse-se2-group5
 ```
+
    **Note:** Make sure **Docker Desktop** is open and running before running the command below; otherwise `docker compose` will fail to connect to the Docker daemon.
    
 #### Step 1: Clean up old containers and data
