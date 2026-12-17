@@ -13,11 +13,20 @@
 -- Inside a gap there is no position, so no straight line is drawn across it,
 -- no distance is counted and no zone "visit" is invented.
 --
--- GAP = 5 minutes of simulated time. Justification (fill in with the
--- numbers from m3_00_gap_analysis.sql): the normal interval is ~50 s
--- simulated (5 s wall x speedFactor 10) and p99 is well below 5 min,
--- so 5 min (= 6x the mean, 30 s of wall clock) only splits real
--- tracker outages, never ordinary jitter.
+-- GAP = 10 minutes of simulated time. Justification (m3_00_gap_analysis.sql
+-- run on data with the course fault profile, speedFactor 30):
+--   * normal reporting: mean 64 s, p99 180 s, p999 240 s, longest normal
+--     interval 360 s (6 min). These come from the random (Poisson) report
+--     timing, not from outages.
+--   * the simulator's injected tracker dropouts last 2 min of wall clock,
+--     i.e. 60 min simulated at speedFactor 30 (20 min at speedFactor 10).
+--     7 dropouts happened while a bus was moving; they show as gaps of
+--     3630-3720 s. The other dropouts fell before departure or after the
+--     trip, when the bus was not reporting anyway.
+--   * 5 min would also split 9 normal intervals of 300-360 s (false splits);
+--     10 min splits exactly the 7 injected dropouts and nothing else.
+--   * 10 min stays above the normal tail and below the shortest dropout at
+--     both speedFactor 10 and 30.
 -- =====================================================================
 
 CREATE SCHEMA IF NOT EXISTS mob;
@@ -29,7 +38,7 @@ SELECT b_id,
        run_no,
        tgeompointSeqSetGaps(
            array_agg(tgeompoint(geom_utm, sim_ts) ORDER BY sim_ts),
-           interval '5 minutes'                 -- GAP threshold (simulated time)
+           interval '10 minutes'                -- GAP threshold (simulated time)
        )                                        AS traj,
        count(*)                                 AS n_points
 FROM silver.position
