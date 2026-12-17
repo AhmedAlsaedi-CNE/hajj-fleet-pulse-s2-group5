@@ -124,6 +124,12 @@ at `PowerShell`
 ```
 * Check: Rows are recorded in raw.position, raw.sim_status, and raw.load_audit.
 
+ #### 2.5.3: Row-count report and load audit (Milestone 1 deliverable, read-only)
+```powershell
+Get-Content sql\checks\m1_row_count_report.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1 psql -U student -d transit
+```
+* Check: records per minute vs `activeBuses * 60 / meanSec` (= activeBuses / 5 per second at the default 5 s), `rows_in_audit` equals `rows_in_raw`, and no ingestion gaps while the run was active.
+
 ### 2.6: Data Quality & Transformation
 
 #### 2.6.1: Run the first command to clean, validate, and transform raw positions into `silver.position` and log rejected rows into `dq.rejected_position`.
