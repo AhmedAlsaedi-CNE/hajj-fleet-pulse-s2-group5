@@ -69,13 +69,15 @@ pip install -r ingest\requirements.txt
 
 at `PowerShell`
 ```powershell
-Get-Content sql\ddl\01_raw_and_ref.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\ddl\01_raw_and_ref.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+
 ```
 ```powershell
-Get-Content sql\ddl\02_3nf_schema.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\ddl\02_3nf_schema.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+
 ```
 ```powershell
-Get-Content sql\ddl\03_silver_and_dq.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\ddl\03_silver_and_dq.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 * Check: Every command exits with no ERROR.
 
