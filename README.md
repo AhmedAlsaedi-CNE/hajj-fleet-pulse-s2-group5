@@ -24,6 +24,7 @@ Before running the commands below, open **PowerShell** inside the `hajj-fleet-pu
 
 
 If your terminal is **not** in that folder (for example, after extracting a `.zip` archive), navigate into the inner `hajj-fleet-pulse-se2-group5` directory (where `docker-compose.yml` is located) before running `docker compose` commands:
+
   at `PowerShell`
 ```PowerShell
   cd hajj-fleet-pulse-se2-group5
