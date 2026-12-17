@@ -52,6 +52,7 @@ docker compose up -d --force-recreate sim
 at `PowerShell`
 ```powershell
 docker compose ps
+docker compose exec sim printenv SIM_CONFIG_FILE
 ```
 
 Expected output 
