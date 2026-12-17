@@ -119,7 +119,7 @@ python ingest\ingester.py
 
 at `PowerShell`
 ```
-"SELECT count(*) AS pos_cnt FROM raw.position; SELECT count(*) AS status_cnt FROM raw.sim_status; SELECT count(*) AS audit_cnt FROM raw.load_audit;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+"SELECT count(*) AS pos_cnt FROM raw.position; SELECT count(*) AS status_cnt FROM raw.sim_status; SELECT count(*) AS audit_cnt FROM raw.load_audit;" | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit
 ```
 * Check: Rows are recorded in raw.position, raw.sim_status, and raw.load_audit.
 
@@ -129,7 +129,7 @@ at `PowerShell`
 
 at `PowerShell`
 ```
-Get-Content sql\transform\dq_pipeline.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\transform\dq_pipeline.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 * Note: dq_pipeline.sql processes and validates raw rows, so give it time to finish before running the check query.
 
@@ -137,14 +137,14 @@ Get-Content sql\transform\dq_pipeline.sql -Raw | docker exec -i hajj-fleet-pulse
 
   at `PowerShell`
   ```
-"SELECT count(*) AS silver_cnt FROM silver.position; SELECT count(*) AS rejected_cnt FROM dq.rejected_position; SELECT * FROM dq.summary LIMIT 20;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+"SELECT count(*) AS silver_cnt FROM silver.position; SELECT count(*) AS rejected_cnt FROM dq.rejected_position; SELECT * FROM dq.summary LIMIT 20;" | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit
   ```
 * Check: Valid rows are loaded into silver.position, invalid rows are recorded in dq.rejected_position, and dq.summary returns hourly rejection counts by reason.
   
 #### 2.6.3: Verify that all schemas, tables, and views exist across `raw`, `ref`, `silver`, and `dq`:
 at `PowerShell`
 ```powershell
-"SELECT table_schema, table_name, table_type FROM information_schema.tables WHERE table_schema IN ('raw', 'ref', 'silver', 'dq') ORDER BY table_schema, table_name;" | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+"SELECT table_schema, table_name, table_type FROM information_schema.tables WHERE table_schema IN ('raw', 'ref', 'silver', 'dq') ORDER BY table_schema, table_name;" | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit
 ```
 - Check: Expected tables and `dq.summary` view appear in the output without missing objects.
 
@@ -157,23 +157,23 @@ at `PowerShell`
 
 #### 2.7.1: Gap analysis (read-only, justifies the 10-minute gap threshold)
 ```powershell
-Get-Content sql\checks\m3_00_gap_analysis.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+Get-Content sql\checks\m3_00_gap_analysis.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit
 ```
 
 #### 2.7.2: Build trajectories (`mob.bus_run`)
 ```powershell
-Get-Content sql\transform\04_trajectories.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\transform\04_trajectories.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 
 #### 2.7.3: Zone events (`mob.zone_area`, `mob.zone_visit`, `mob.bus_zone_summary`, `mob.bus_trip_status`)
 ```powershell
-Get-Content sql\transform\05_zone_events.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\transform\05_zone_events.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 * Check: one trajectory per bus that reported (2044 in a full run) in SRID 32637, and every bus (2090) appears in `mob.bus_trip_status`.
 
 #### 2.7.4: Zone diagnostics (optional, read-only, run AFTER 2.7.3)
 ```powershell
-Get-Content sql\checks\m3_01_zone_diagnostics.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit
+Get-Content sql\checks\m3_01_zone_diagnostics.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit
 ```
 * Explains the stop threshold (30 s) and the gate check: gate vs pickup distance, dwell times, speed inside zones.
 
@@ -186,7 +186,7 @@ Make sure Milestone 3 is completed before running the following commands.
 at `PowerShell`
 
 ```powershell
-Get-Content sql\analytics\06_speed_analysis.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\analytics\06_speed_analysis.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 
 * Check: `analytics.bus_speed` and `analytics.plan_speed` views are created, and the five slowest transport plans and zone stop statistics are displayed.
@@ -196,7 +196,7 @@ Get-Content sql\analytics\06_speed_analysis.sql -Raw | docker exec -i hajj-fleet
 at `PowerShell`
 
 ```powershell
-Get-Content sql\analytics\07_index_performance.sql -Raw | docker exec -i hajj-fleet-pulse-db-1 psql -U student -d transit -v ON_ERROR_STOP=1
+Get-Content sql\analytics\07_index_performance.sql -Raw | docker exec -i hajj-fleet-pulse-se2-group5-db-1  psql -U student -d transit -v ON_ERROR_STOP=1
 ```
 
 * Check: Execution plans before and after indexing, execution times, index creation times, and index sizes are displayed.
