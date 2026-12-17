@@ -151,7 +151,7 @@ at `PowerShell`
 
 
 
-### 2.7: Trajectories & Zone Events (Milestone 3)
+### 2.7: Trajectories & Zone Events
 
 #### 2.7.1: Gap analysis (read-only, justifies the 5-minute gap threshold)
 ```powershell
@@ -175,7 +175,7 @@ Get-Content sql\checks\m3_01_zone_diagnostics.sql -Raw | docker exec -i hajj-fle
 ```
 * Explains the stop threshold (30 s) and the gate check: gate vs pickup distance, dwell times, speed inside zones.
 
-### 2.8: Speed Analysis & Index Performance (Milestone 4)
+### 2.8: Speed Analysis & Index Performance
 
 Make sure Milestone 3 is completed before running the following commands.
 
