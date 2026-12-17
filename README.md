@@ -8,7 +8,7 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 1. Docker Desktop (installed and running in the background so docker and docker compose are available)
 2. Python 3 (with pip)
 3. Git
-4. **Project archive** ([hajj-fleet-pulse-se2-group5.zip](https://github.com/user-attachments/files/36487993/hajj-fleet-pulse-se2-group5.zip) downloaded and extracted
+4. **Project archive** ([hajj-fleet-pulse-se2-group5.zip](https://github.com/user-attachments/files/36487993/hajj-fleet-pulse-se2-group5.zip)) downloaded and extracted
 * **Make sure to extract `hajj-fleet-pulse-se2-group5.zip` to get the project folder. All project files are **`already placed in their required paths`** you do not need to move them manually**
 - If you only want to view or inspect a single file directly without extracting the archive, you can browse it in the `main` branch of the `hajj-fleet-pulse-se2-group5` repository.
 
