@@ -8,21 +8,21 @@ CEN2901 Data Engineering Project - Section 2, Group 5
 1. Docker Desktop (installed and running in the background so docker and docker compose are available)
 2. Python 3 (with pip)
 3. Git
-4. **Project archive** ([hajj-fleet-pulse-s2-group5.zip](https://github.com/user-attachments/files/36402957/hajj-fleet-pulse-s2-group5.zip)) downloaded and extracted
-* **Make sure to extract `hajj-fleet-pulse-s2-group5.zip` to get the project folder. All project files are **`already placed in their required paths`** you do not need to move them manually**
-- If you only want to view or inspect a single file directly without extracting the archive, you can browse it in the `main` branch of the `hajj-fleet-pulse-s2-group5` repository.
+4. **Project archive** ([hajj-fleet-pulse-se2-group5.zip](https://github.com/user-attachments/files/36487993/hajj-fleet-pulse-se2-group5.zip) downloaded and extracted
+* **Make sure to extract `hajj-fleet-pulse-se2-group5.zip` to get the project folder. All project files are **`already placed in their required paths`** you do not need to move them manually**
+- If you only want to view or inspect a single file directly without extracting the archive, you can browse it in the `main` branch of the `hajj-fleet-pulse-se2-group5` repository.
 
 ## 2. Start Services & Install Dependencies
-Before running the commands below, open **PowerShell** inside the `hajj-fleet-pulse-s2-group5` project folder:
+Before running the commands below, open **PowerShell** inside the `hajj-fleet-pulse-se2-group5` project folder:
 
-- **From File Explorer:** go to the `hajj-fleet-pulse-s2-group5` folder, right-click; **Open in Terminal** (or **Open PowerShell window here**).
+- **From File Explorer:** go to the `hajj-fleet-pulse-se2-group5` folder, right-click; **Open in Terminal** (or **Open PowerShell window here**).
   
 ### 2.1: Start the project containers (`hajj-fleet-pulse-db-1` and `hajj-fleet-pulse-sim-1`) from the repository root:
 
-  **Note:** If you extracted the project from a `.zip` archive, make sure to `cd` into the inner `hajj-fleet-pulse` directory (where `docker-compose.yml` is located) before running `docker compose` commands.
+  **Note:** If you extracted the project from a `.zip` archive, make sure to `cd` into the inner `hajj-fleet-pulse-se2-group5` directory (where `docker-compose.yml` is located) before running `docker compose` commands.
   at `PowerShell`
 ```PowerShell
-  cd hajj-fleet-pulse
+  cd hajj-fleet-pulse-se2-group5
 ```
    **Note:** Make sure **Docker Desktop** is open and running before running the command below; otherwise `docker compose` will fail to connect to the Docker daemon.
    
