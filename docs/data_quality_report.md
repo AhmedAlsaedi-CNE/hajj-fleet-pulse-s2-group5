@@ -2,7 +2,7 @@
 
 **Pipeline:** `sql/transform/dq_pipeline.sql` moves every row of `raw.position` either to `silver.position` or to `dq.rejected_position(position_id, reason)`. Rules are checked in the order below; a row gets the **first** reason that matches. `dq.summary` counts rejections per rule per hour.
 
-**Test data:** one full run of the local simulator with the course fault profile (`/config/course.json`, speed factor 30), 117,921 raw rows. Ground truth = the simulator's fault log (`/logs/faults.jsonl`) for the same run.
+**Test data:** no shared simulator was provided, so the rules were run on one full, unattended run of the local simulator with the course fault profile (`/config/course.json`, speed factor 30), 117,921 raw rows. Ground truth = the simulator's fault log (`/logs/faults.jsonl`) for the same run.
 
 ## Rules and thresholds
 
@@ -42,4 +42,4 @@ Speeds use simulated time (`sim_ts`); with wall-clock `dt` every speed would be 
 - **False positives on jumps removed.** Checking only the leg *in* rejected 381 rows for 234 jumps, because the good point after a jump also looks like a jump. Checking both legs gives 222.
 - **`late_record` over-rejects by ~72 rows.** Likely rows that are both late and out of order, counted under `late` because rule 6 runs first. To be checked row by row.
 - **Skewed clocks remove whole buses.** All 230 rows of the 5 skewed buses are rejected, so they have no trajectory (51 buses without data = 46 `no_show` + 5). Alternative: estimate each bus's constant offset and correct `dt` instead of rejecting.
-- **Limits.** The comparison is by counts per type; a row-level match (fault log joined to `raw.position` on `bId` and `dt`) would give exact precision and recall per rule. Numbers must be repeated on the graded run from the shared simulator.
+- **Limits.** The comparison is by counts per type; a row-level match (fault log joined to `raw.position` on `bId` and `dt`) would give exact precision and recall per rule.

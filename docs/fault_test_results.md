@@ -1,6 +1,6 @@
 # Fault-Injection Test Results
 
-End-to-end test of the pipeline on data with injected faults, run locally before the graded run.
+End-to-end run of the pipeline on data with injected faults. No shared simulator was provided, so this local run with the course fault profile is the run all results in `docs/report.pdf` come from.
 
 ## Setup
 
@@ -96,4 +96,4 @@ Gap distribution used to choose the threshold (simulated seconds between consecu
 
 ## Note
 
-These numbers come from a local test at speed factor 30. Repeat the comparison on the graded run from the shared simulator before writing the final report.
+These numbers come from one full local run at speed factor 30 with the course fault profile. The same README steps can be run against a shared simulator if one is provided.
